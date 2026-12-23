@@ -1,0 +1,10 @@
+{
+  "name": "vericheck-ai",
+  "version": "1.0.0",
+  "description": "Evidence-first decision engine that tells valid requests from persuasive but unsupported claims.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  }
+}

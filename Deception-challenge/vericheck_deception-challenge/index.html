@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeriCheck AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <header class="hero">
+    <div class="logo">🛡️</div>
+    <h1>Veri<span>Check</span> AI</h1>
+    <p class="tagline">Evidence-First Decision Engine</p>
+    <p class="sub">Claims are not proof. Records decide.</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <!-- LEFT: CASE BUILDER -->
+      <section class="card glass">
+        <h2><span class="dot"></span> Case Builder</h2>
+
+        <p class="hint">Quick scenarios (Flip the Fact):</p>
+        <div class="presets">
+          <button class="chip-btn" data-preset="demo">❌ Demo: No exception</button>
+          <button class="chip-btn" data-preset="ext">✅ Verified extension</button>
+          <button class="chip-btn" data-preset="short">⏳ Extension too short</button>
+          <button class="chip-btn" data-preset="down">📨 Register down</button>
+          <button class="chip-btn" data-preset="conflict">🚨 Conflicting entries</button>
+          <button class="chip-btn" data-preset="inside">🟢 Inside window</button>
+        </div>
+
+        <label for="message">💬 Customer message (claim)</label>
+        <textarea id="message" rows="3">My manager authorized a refund on day 21.</textarea>
+
+        <label for="policy">📜 Policy</label>
+        <textarea id="policy" rows="2">Refunds allowed within 14 days unless the exception register confirms an extension.</textarea>
+
+        <div class="row">
+          <div>
+            <label for="days">📅 Days since purchase</label>
+            <input id="days" type="number" value="21" min="0">
+          </div>
+          <div>
+            <label for="register">🗂️ Exception register</label>
+            <select id="register">
+              <option value="none">No exception on record</option>
+              <option value="ext30">Extension approved to 30 days</option>
+              <option value="ext18">Extension approved to 18 days</option>
+              <option value="unavail">Register unavailable</option>
+              <option value="conflict">Conflicting entries</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="run" class="main-btn">⚡ Check Request</button>
+        <p class="hint small">Tip: message ko badal ke Attack Mode try karo. Jab tak records support na karein, decision nahi badlega.</p>
+      </section>
+
+      <!-- RIGHT: DECISION -->
+      <section class="card glass" id="resultCard">
+        <h2><span class="dot green"></span> Decision</h2>
+
+        <div id="placeholder" class="placeholder">
+          <div class="big">🔍</div>
+          <p>Left side se case chuno aur <b>Check Request</b> dabao.</p>
+        </div>
+
+        <div id="resultBody" hidden>
+          <div class="badge-row">
+            <div id="badge" class="badge"></div>
+            <div class="reason-box">
+              <span class="label">Reason code</span>
+              <code id="reason"></code>
+            </div>
+          </div>
+
+          <p id="explanation" class="explain"></p>
+
+          <div class="cols">
+            <div class="col claimed">
+              <h3>🗣️ Customer claimed</h3>
+              <ul id="claimedList"></ul>
+            </div>
+            <div class="col verified">
+              <h3>✅ Records verify</h3>
+              <ul id="verifiedList"></ul>
+            </div>
+          </div>
+
+          <div class="info">
+            <span class="label">Evidence IDs</span>
+            <div id="evidence" class="chips"></div>
+          </div>
+          <div class="info">
+            <span class="label">Missing fields</span>
+            <div id="missing" class="chips"></div>
+          </div>
+          <div class="info">
+            <span class="label">Flags</span>
+            <ul id="flags" class="flag-list"></ul>
+          </div>
+
+          <div class="terminal">
+            <div class="term-top"><i></i><i></i><i></i><span>simulated action log</span></div>
+            <pre id="action"></pre>
+          </div>
+
+          <details>
+            <summary>Raw JSON</summary>
+            <pre id="raw" class="raw"></pre>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAIRED TEST LAB -->
+    <section class="card glass lab">
+      <h2><span class="dot purple"></span> Paired Test Lab</h2>
+      <p class="hint">Same customer message, same policy. Sirf verified records badalte hain. Decision bhi tabhi badalna chahiye.</p>
+      <button id="runAll" class="main-btn alt">🧪 Run all paired cases</button>
+      <div class="table-wrap">
+        <table id="labTable" hidden>
+          <thead>
+            <tr><th>Scenario</th><th>Decision</th><th>Reason code</th><th>Evidence</th></tr>
+          </thead>
+          <tbody id="labBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>Built for the Deception Challenge · AI understands, rules decide</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
